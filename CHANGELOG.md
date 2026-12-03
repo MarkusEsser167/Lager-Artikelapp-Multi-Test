@@ -4,6 +4,14 @@
 
 Gilt für alle Standort-Apps (106, 812, 872, 120, 823). Die Versionsnummer steht oben im Header der App.
 
+## 1.4.6 – 03.12.2026
+- **Neu (nur Standort 106):** Kachel **„Lagerplatz-Check“** als Gegencheck je Lagerplatz.
+  - Lagerplatz wählen, eingeben oder scannen. Angezeigt werden alle Artikel, die laut System auf diesem Platz stehen.
+  - Ist der Platz für einen Artikel nur **Referenzlagerplatz**, ist die Zeile rot markiert und der Hauptlagerplatz wird genannt.
+  - Jeder Artikel lässt sich per **Checkbox abhaken**, oben steht „x von N abgehakt“.
+  - Es wird nichts gesendet. Die Häkchen bleiben pro Lagerplatz auf dem Tablet gespeichert und lassen sich zurücksetzen.
+- Die anderen Standorte bekommen nur die neue Versionsnummer, damit alle Apps auf demselben Stand bleiben.
+
 ## 1.4.5 – 20.11.2026
 - **Neue Artikelliste:** Die Artikelliste stammt jetzt aus dem aktuellen SAP-Materialstamm (MARA, Stand 20.11.2026) und umfasst rund **94.600 Artikel** statt bisher 153.000. Alte und nicht mehr geführte Artikel sind entfallen.
   - Artikel, die an einem Standort laut Lagerplatzliste noch auf einem Lagerplatz stehen, bleiben trotzdem in der Liste.
