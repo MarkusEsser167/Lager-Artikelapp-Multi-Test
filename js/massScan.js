@@ -21,7 +21,11 @@ export function isMultiScanSupported() {
 // Code nicht mitgezählt (grau markiert), z.B. bei einem Lagerplatz-Etikett oder bereits erfasstem Artikel.
 // Gibt die Liste aller erfassten Rohwerte (Reihenfolge der Erfassung) zurück, sobald „Fertig"
 // gedrückt wird; bei Abbruch/Fehler null (nichts verloren: onCapture lief ja schon).
-export function startMultiScan({ title = 'Mehrfach-Scan', lookup = () => null, initial = [], onCapture = () => {} } = {}) {
+// warnText(warnungen) (optional, ab v1.4.7): Text der dauerhaften Warnzeile für die mit warn markierten
+// Codes – Standard ist der Referenzlagerplatz-Hinweis der Lagerplatz-Erfassung.
+const defaultWarnText = (warnungen) =>
+  `⚠️ ${warnungen.length} Artikel: Lagerplatz ist bereits Referenzlagerplatz – ${warnungen.map((w) => w.short || w.label).join(', ')}`;
+export function startMultiScan({ title = 'Mehrfach-Scan', lookup = () => null, initial = [], onCapture = () => {}, warnText = defaultWarnText } = {}) {
   return new Promise(async (resolve) => {
     if (!isMultiScanSupported()) {
       alert('Die Mehrfach-Erkennung per Kamera wird auf diesem Gerät/Browser nicht unterstützt.');
@@ -77,9 +81,7 @@ export function startMultiScan({ title = 'Mehrfach-Scan', lookup = () => null, i
       // Warnungen bleiben dauerhaft sichtbar (die Chip-Liste zeigt nur die letzten 4 Codes).
       const warnungen = captured.map((raw) => lookup(raw)).filter((info) => info && info.warn);
       warnEl.hidden = !warnungen.length;
-      warnEl.textContent = warnungen.length
-        ? `⚠️ ${warnungen.length} Artikel: Lagerplatz ist bereits Referenzlagerplatz – ${warnungen.map((w) => w.short || w.label).join(', ')}`
-        : '';
+      warnEl.textContent = warnungen.length ? warnText(warnungen) : '';
     }
     renderPanel();
 

@@ -4,6 +4,12 @@
 
 Gilt für alle Standort-Apps (106, 812, 872, 120, 823). Die Versionsnummer steht oben im Header der App.
 
+## 1.4.7 – 03.12.2026
+- **Neu (nur Standort 106):** Im **Lagerplatz-Check** lassen sich Artikel jetzt auch **per Scan abhaken**.
+  - **„📷 Artikel per Kamera abhaken“:** Die Kamera bleibt offen und erkennt auch mehrere Barcodes gleichzeitig. Jeder Artikel, der auf dem Platz stehen soll, wird automatisch abgehakt.
+  - Alternativ einzeln scannen oder Artikelnummer bzw. EAN eintippen.
+  - Steht ein gescannter Artikel laut System **nicht auf diesem Platz**, gibt es eine rote Meldung mit Vibration. Er wird unten mit seinem Lagerplatz laut System aufgelistet.
+
 ## 1.4.6 – 03.12.2026
 - **Neu (nur Standort 106):** Kachel **„Lagerplatz-Check“** als Gegencheck je Lagerplatz.
   - Lagerplatz wählen, eingeben oder scannen. Angezeigt werden alle Artikel, die laut System auf diesem Platz stehen.
